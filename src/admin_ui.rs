@@ -808,7 +808,7 @@ pub fn page_definition(page: &str) -> Option<AdminUiPage> {
     get,
     path = "/v1/admin/overview",
     responses(
-        (status = 200, description = "Regulatory posture counters", body = serde_json::Value),
+        (status = 200, description = "Regulatory posture counters", body = Vec<serde_json::Value>),
         (status = 403, description = "Caller lacks a chain8:regulatory read scope")
     ),
     security(("chain8:regulatory:filings:read" = [])),
@@ -872,7 +872,7 @@ pub async fn admin_overview(
     get,
     path = "/v1/admin/filings",
     responses(
-        (status = 200, description = "Filing rows", body = serde_json::Value),
+        (status = 200, description = "Filing rows", body = Vec<serde_json::Value>),
         (status = 403, description = "Caller lacks chain8:regulatory:filings:read")
     ),
     security(("chain8:regulatory:filings:read" = [])),
@@ -933,7 +933,7 @@ pub async fn admin_filings(
     get,
     path = "/v1/admin/incidents",
     responses(
-        (status = 200, description = "Incident rows", body = serde_json::Value),
+        (status = 200, description = "Incident rows", body = Vec<serde_json::Value>),
         (status = 403, description = "Caller lacks chain8:regulatory:filings:read")
     ),
     security(("chain8:regulatory:filings:read" = [])),
@@ -986,7 +986,7 @@ pub async fn admin_incidents(
     get,
     path = "/v1/admin/changes",
     responses(
-        (status = 200, description = "Change rows", body = serde_json::Value),
+        (status = 200, description = "Change rows", body = Vec<serde_json::Value>),
         (status = 403, description = "Caller lacks chain8:regulatory:filings:read")
     ),
     security(("chain8:regulatory:filings:read" = [])),
@@ -1042,7 +1042,7 @@ pub async fn admin_changes(
     get,
     path = "/v1/admin/complaints",
     responses(
-        (status = 200, description = "Complaint rows", body = serde_json::Value),
+        (status = 200, description = "Complaint rows", body = Vec<serde_json::Value>),
         (status = 403, description = "Caller lacks chain8:regulatory:complaints:read")
     ),
     security(("chain8:regulatory:complaints:read" = [])),
@@ -1098,7 +1098,7 @@ pub async fn admin_complaints(
     get,
     path = "/v1/admin/policies",
     responses(
-        (status = 200, description = "Policy rows", body = serde_json::Value),
+        (status = 200, description = "Policy rows", body = Vec<serde_json::Value>),
         (status = 403, description = "Caller lacks chain8:regulatory:policies:read")
     ),
     security(("chain8:regulatory:policies:read" = [])),
@@ -1152,7 +1152,7 @@ pub async fn admin_policies(
     get,
     path = "/v1/admin/records",
     responses(
-        (status = 200, description = "Retention rows", body = serde_json::Value),
+        (status = 200, description = "Retention rows", body = Vec<serde_json::Value>),
         (status = 403, description = "Caller lacks chain8:regulatory:records:read")
     ),
     security(("chain8:regulatory:records:read" = [])),
@@ -1204,7 +1204,7 @@ pub async fn admin_records(
     get,
     path = "/v1/admin/settings",
     responses(
-        (status = 200, description = "Regulatory posture rows", body = serde_json::Value),
+        (status = 200, description = "Regulatory posture rows", body = Vec<serde_json::Value>),
         (status = 403, description = "Caller lacks a chain8:regulatory read scope")
     ),
     security(("chain8:regulatory:filings:read" = [])),
@@ -1651,7 +1651,7 @@ pub async fn admin_release_record(
     get,
     path = "/v1/admin/registry/jurisdictions",
     responses(
-        (status = 200, description = "Jurisdiction rows", body = serde_json::Value),
+        (status = 200, description = "Jurisdiction rows", body = Vec<serde_json::Value>),
         (status = 403, description = "Caller lacks a chain8:regulatory read scope")
     ),
     security(("chain8:regulatory:filings:read" = [])),
@@ -1699,7 +1699,7 @@ pub async fn admin_registry_jurisdictions(
     get,
     path = "/v1/admin/registry/rule-profiles",
     responses(
-        (status = 200, description = "Rule profile rows", body = serde_json::Value),
+        (status = 200, description = "Rule profile rows", body = Vec<serde_json::Value>),
         (status = 403, description = "Caller lacks a chain8:regulatory read scope")
     ),
     security(("chain8:regulatory:filings:read" = [])),

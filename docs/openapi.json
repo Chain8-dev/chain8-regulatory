@@ -23,7 +23,10 @@
             "description": "Change rows",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
               }
             }
           },
@@ -90,7 +93,10 @@
             "description": "Complaint rows",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
               }
             }
           },
@@ -157,7 +163,10 @@
             "description": "Filing rows",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
               }
             }
           },
@@ -280,7 +289,10 @@
             "description": "Incident rows",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
               }
             }
           },
@@ -347,7 +359,10 @@
             "description": "Regulatory posture counters",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
               }
             }
           },
@@ -375,7 +390,10 @@
             "description": "Policy rows",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
               }
             }
           },
@@ -442,7 +460,10 @@
             "description": "Retention rows",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
               }
             }
           },
@@ -599,7 +620,10 @@
             "description": "Jurisdiction rows",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
               }
             }
           },
@@ -627,7 +651,10 @@
             "description": "Rule profile rows",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
               }
             }
           },
@@ -696,7 +723,10 @@
             "description": "Regulatory posture rows",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
               }
             }
           },

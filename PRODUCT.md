@@ -26,4 +26,4 @@ The regulatory surface per asset and jurisdiction: approval coverage, private fi
 
 ## Full documentation
 
-See [architecture](README.md), [detailed design](DESIGN.md), [business requirements](BUSINESS.md) and the [security model](SECURITY.md). The [regulatory design profile](https://github.com/Chain8-dev/chain8/blob/main/design/stablecoin-regulatory-design.md) defines the rule basis and limits.
+See [architecture](https://github.com/Chain8-dev/chain8-regulatory/blob/main/README.md), [detailed design](DESIGN.md), [business requirements](BUSINESS.md) and the [security model](SECURITY.md). The [regulatory design profile](https://github.com/Chain8-dev/chain8/blob/main/design/stablecoin-regulatory-design.md) defines the rule basis and limits.
