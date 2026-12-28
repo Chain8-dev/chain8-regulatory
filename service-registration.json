@@ -1,0 +1,13 @@
+{
+  "vertical": "chain8",
+  "services": [
+    {
+      "service_type": "chain8:regulatory",
+      "telemetry_property": {
+        "slug": "regulatory",
+        "name": "Chain8:Regulatory Telemetry"
+      },
+      "exposure": "internal"
+    }
+  ]
+}

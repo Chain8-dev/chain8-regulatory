@@ -1,0 +1,49 @@
+{
+  "jurisdictions": [
+    {
+      "jurisdiction_id": 1,
+      "name": "Canada",
+      "regulators": [
+        {
+          "regulator_id": 1,
+          "name": "Bank of Canada"
+        }
+      ],
+      "rule_profiles": [
+        {
+          "rule_version": 1,
+          "complaint_ack_days": 7,
+          "complaint_resolution_days": 30,
+          "fee_notice_days": 7,
+          "standard_change_days": 7,
+          "data_change_days": 30,
+          "location_change_days": 60,
+          "annual_review_months": 12,
+          "independent_review_months": 36,
+          "retention_months": 60
+        }
+      ],
+      "return_templates": [
+        {
+          "template_id": 1,
+          "asset_id": 1,
+          "version": 1,
+          "fields": ["issued", "redeemed", "breaches"],
+          "captions": {
+            "issued": ["Units issued", "Unités émises"],
+            "redeemed": ["Units redeemed", "Unités rachetées"],
+            "breaches": ["Reserve breaches", "Manquements à la réserve"]
+          }
+        }
+      ],
+      "filing_obligations": [
+        {
+          "obligation_id": "00000000-0000-0000-0000-0000000000a1",
+          "asset_id": 1,
+          "template_id": 1,
+          "rule_version": 1
+        }
+      ]
+    }
+  ]
+}
