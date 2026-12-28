@@ -65,3 +65,42 @@ fn registration_pages() -> Vec<String> {
         .map(str::to_string)
         .collect()
 }
+
+/// A select field publishes a non-empty option list.
+///
+/// A `FormFieldType::Select` with no options renders an EMPTY dropdown, so an
+/// operator cannot complete the form at all: the publish-policy form was
+/// exactly that. Every select in every registered page must therefore carry at
+/// least one option, and every option must carry a value and a label.
+#[test]
+fn every_select_field_publishes_options() {
+    for route in registration_pages() {
+        let def = chain8_regulatory::admin_ui::page_definition(&route).expect("page resolves");
+        for widget in &def.widgets {
+            let json = serde_json::to_value(widget).expect("widget serializes");
+            let Some(fields) = json.get("fields").and_then(|v| v.as_array()) else {
+                continue;
+            };
+            for field in fields {
+                let field_type = field.get("field_type").and_then(|v| v.as_str()).unwrap_or("");
+                if field_type != "select" {
+                    continue;
+                }
+                let key = field.get("key").and_then(|v| v.as_str()).unwrap_or("");
+                let options = field.get("options").and_then(|v| v.as_array());
+                assert!(
+                    options.is_some_and(|o| !o.is_empty()),
+                    "page '{route}' renders a select field '{key}' with no options"
+                );
+                for option in options.expect("options present") {
+                    let value = option.get("value").and_then(|v| v.as_str()).unwrap_or("");
+                    let label = option.get("label").and_then(|v| v.as_str()).unwrap_or("");
+                    assert!(
+                        !value.is_empty() && !label.is_empty(),
+                        "page '{route}' field '{key}' has an option without value or label"
+                    );
+                }
+            }
+        }
+    }
+}

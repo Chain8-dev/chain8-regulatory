@@ -18,7 +18,7 @@ use axum::Json;
 use sentin8::sdui::page::{AdminPage, AdminUiAction, AdminUiActionType, AdminUiPage};
 use sentin8::sdui::response::AdminUiResponse;
 use sentin8::sdui::widget::{
-    ButtonType, FormFieldType, FormMethod, SduiWidget, TextAlign, WidgetButton, WidgetCard,
+    ButtonType, FormFieldOption, FormFieldType, FormMethod, SduiWidget, TextAlign, WidgetButton, WidgetCard,
     WidgetDataTable, WidgetDataTableColumn, WidgetForm, WidgetFormField, WidgetText,
     WidgetTextType,
 };
@@ -165,6 +165,48 @@ fn form_field(
         help_text: help_text.map(Into::into),
         visible_if: None,
     }
+}
+
+fn form_field_with_options(
+    key: &str,
+    label: &str,
+    field_type: FormFieldType,
+    required: bool,
+    placeholder: Option<&str>,
+    help_text: Option<&str>,
+    options: Vec<FormFieldOption>,
+) -> WidgetFormField {
+    WidgetFormField {
+        options: Some(options),
+        ..form_field(key, label, field_type, required, placeholder, help_text)
+    }
+}
+
+/// The published policy kinds, as operator-selectable options.
+///
+/// The vocabulary is the one the regulatory design names (governance, risk
+/// management, data security, recovery-and-resolution). A select field with no
+/// options renders an empty dropdown, so an operator could not publish a policy
+/// at all; the options are the contract between the form and the record.
+fn policy_kind_options() -> Vec<FormFieldOption> {
+    vec![
+        FormFieldOption {
+            value: "governance".into(),
+            label: "Governance".into(),
+        },
+        FormFieldOption {
+            value: "risk".into(),
+            label: "Risk management".into(),
+        },
+        FormFieldOption {
+            value: "data-security".into(),
+            label: "Data security".into(),
+        },
+        FormFieldOption {
+            value: "recovery".into(),
+            label: "Recovery and resolution".into(),
+        },
+    ]
 }
 
 fn link(label: &str, route: &str) -> AdminUiAction {
@@ -626,13 +668,14 @@ pub fn page_definition(page: &str) -> Option<AdminUiPage> {
                             None,
                             None,
                         ),
-                        form_field(
+                        form_field_with_options(
                             "kind",
                             "Policy kind",
                             FormFieldType::Select,
                             true,
                             None,
                             Some("Governance, risk, data-security or recovery."),
+                            policy_kind_options(),
                         ),
                         form_field(
                             "version",
