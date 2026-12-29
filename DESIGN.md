@@ -161,7 +161,7 @@ exposes these routes through the shell:
 | Route | Gate and behavior |
 |---|---|
 | `GET /v1/health` | None. Returns `status`, `service`, `version` and `build` |
-| `POST /v1/filings/{period}/generate` | `chain8:regulatory:filings:write`. Upserts a filing run per asset, jurisdiction and period; returns the run identity, state and totals |
+| `POST /v1/filings/{period}/generate` | `chain8:regulatory:filings:write`. Upserts a filing run per asset, jurisdiction and period; returns the run identity, state and totals. A malformed `period_start` or `period_end` is a 400 naming the field, never a database 500 |
 | `POST /v1/filings/{id}/submit` | `chain8:regulatory:filings:write`. Marks a generated run as submitted with its artifact reference; an already submitted run returns 409 |
 | `GET/POST /v1/incidents` | `chain8:regulatory:filings:read` / `chain8:regulatory:incidents:write`. Lists incidents or records one with occurrence, description and impact |
 | `GET/POST /v1/changes` | `chain8:regulatory:filings:read` / `chain8:regulatory:changes:write`. Lists change notices or records one; the due day is computed from effective day and category (sixty days for data or location changes, seven otherwise) |

@@ -197,6 +197,21 @@ async fn set_tenant_context(
 }
 
 /// Map a database failure to a sanitized HTTP 500.
+/// Validate an ISO-8601 calendar day (`YYYY-MM-DD`) from a request field.
+///
+/// The filing period days bind to `$n::date`, so an unvalidated malformed value
+/// surfaced as a 500 "database error" rather than a 400 naming the field.
+fn parse_period_day(field: &str, value: &str) -> Result<String, (StatusCode, String)> {
+    NaiveDate::parse_from_str(value.trim(), "%Y-%m-%d")
+        .map(|d| d.format("%Y-%m-%d").to_string())
+        .map_err(|_| {
+            (
+                StatusCode::BAD_REQUEST,
+                format!("{field} must be YYYY-MM-DD"),
+            )
+        })
+}
+
 fn err_db<E>(_: E) -> (StatusCode, String) {
     (StatusCode::INTERNAL_SERVER_ERROR, "database error".into())
 }
@@ -349,6 +364,10 @@ pub async fn generate_filing(
     Json(body): Json<FilingRequest>,
 ) -> Result<Json<FilingView>, (StatusCode, String)> {
     let a = authorize(&state, &headers, "chain8:regulatory:filings:write").await?;
+    // The period days bind to `$n::date`: reject a malformed value at the
+    // boundary so it is a 400 naming the field instead of a 500 from Postgres.
+    let period_start = parse_period_day("period_start", &body.period_start)?;
+    let period_end = parse_period_day("period_end", &body.period_end)?;
     let run_id = Uuid::new_v4();
     let mut conn = state.pool.begin().await.map_err(err_db)?;
     set_tenant_context(&mut conn, a.env_id())
@@ -366,8 +385,8 @@ pub async fn generate_filing(
     .bind(run_id)
     .bind(body.asset_id)
     .bind(body.jurisdiction_id)
-    .bind(&body.period_start)
-    .bind(&body.period_end)
+    .bind(&period_start)
+    .bind(&period_end)
     .bind(body.issued)
     .bind(body.redeemed)
     .bind(body.breaches)
@@ -1135,4 +1154,23 @@ pub async fn list_changes(
             "state": row.get::<String, _>("state"),
         }))
         .collect::<Vec<_>>())))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_period_day_accepts_a_calendar_day() {
+        assert_eq!(parse_period_day("period_start", "2026-11-01").unwrap(), "2026-11-01");
+    }
+
+    #[test]
+    fn parse_period_day_refuses_a_malformed_day_with_400() {
+        for bad in ["not-a-day", "2026-13-01", "2026-02-30", ""] {
+            let (status, message) = parse_period_day("period_start", bad).unwrap_err();
+            assert_eq!(status, StatusCode::BAD_REQUEST, "for {bad:?}");
+            assert!(message.contains("period_start must be YYYY-MM-DD"), "message names the field: {message}");
+        }
+    }
 }
