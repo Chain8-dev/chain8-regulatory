@@ -176,7 +176,7 @@ The enrolled service also serves the operator surface (SDUI,
 
 | Route | Gate and behavior |
 |---|---|
-| `GET /v1/admin/ui/{page}` | Any regulatory read scope. SDUI page definition for `overview`, `filings`, `filings/new`, `incidents`, `incidents/new`, `changes`, `changes/new`, `complaints`, `complaints/new`, `policies`, `policies/new`, `records`, `records/new`, `registry` or `settings`; an unknown page returns 404 |
+| `GET /v1/admin/ui/{*page}` | Any regulatory read scope. SDUI page definition for `overview`, `filings`, `filings/new`, `incidents`, `incidents/new`, `changes`, `changes/new`, `complaints`, `complaints/new`, `policies`, `policies/new`, `records`, `records/new`, `registry` or `settings`; an unknown page returns 404. The route is a wildcard so nested two-segment page routes resolve |
 | `GET /v1/admin/overview` | Any regulatory read scope. Posture counters: filing runs (total, submitted), open incidents, planned changes, open complaints and retention records |
 | `GET /v1/admin/filings`, `GET /v1/admin/incidents`, `GET /v1/admin/changes`, `GET /v1/admin/complaints`, `GET /v1/admin/policies`, `GET /v1/admin/records` | The matching read scope. Row lists for each register |
 | `GET /v1/admin/settings` | Any regulatory read scope. Read-only posture: environment, retention horizon and registry rule |
