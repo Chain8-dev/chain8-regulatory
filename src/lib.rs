@@ -435,6 +435,72 @@ mod tests {
         assert_eq!(copy[&Field::Issued].1, 7);
     }
 
+    fn close(basis: &str, supply: u64, par: u64, reserve: u64) -> Close {
+        Close {
+            scope: SCOPE,
+            height: 1,
+            root: [1; 32],
+            evidence: 8,
+            supply,
+            par,
+            basis: basis.into(),
+            reserve,
+        }
+    }
+
+    fn filing_with(closes: BTreeMap<NaiveDate, Close>) -> Option<Filing> {
+        Filing::generate(SCOPE, day(1), day(1), closes, &[], 9)
+    }
+
+    #[test]
+    fn a_breach_is_reserve_below_supply_times_the_per_unit_value_on_the_basis() {
+        // supply 9 * per-unit value 2 = 18 required; reserve 17 breaches.
+        let breached = filing_with(BTreeMap::from([(day(1), close("par", 9, 2, 17))]))
+            .expect("a complete period files");
+        assert_eq!(breached.breaches, 1);
+        // reserve 18 covers exactly.
+        let covered = filing_with(BTreeMap::from([(day(1), close("par", 9, 2, 18))]))
+            .expect("a complete period files");
+        assert_eq!(covered.breaches, 0);
+        // A NAV basis computes the same way: the pinned per-unit value is the
+        // NAV, so supply 9 * NAV 3 = 27, reserve 26 breaches and 27 covers.
+        assert_eq!(
+            filing_with(BTreeMap::from([(day(1), close("nav", 9, 3, 26))]))
+                .expect("a complete period files")
+                .breaches,
+            1
+        );
+        assert_eq!(
+            filing_with(BTreeMap::from([(day(1), close("nav", 9, 3, 27))]))
+                .expect("a complete period files")
+                .breaches,
+            0
+        );
+        // A quantity basis (spot value) behaves identically.
+        assert_eq!(
+            filing_with(BTreeMap::from([(day(1), close("quantity", 9, 4, 35))]))
+                .expect("a complete period files")
+                .breaches,
+            1
+        );
+    }
+
+    #[test]
+    fn a_close_with_an_unknown_backing_basis_is_refused() {
+        for basis in ["", "spot", "NAV", "par_value"] {
+            assert!(
+                filing_with(BTreeMap::from([(day(1), close(basis, 9, 2, 99))])).is_none(),
+                "basis {basis:?} is refused rather than quietly counted"
+            );
+        }
+        for basis in ["par", "nav", "quantity"] {
+            assert!(
+                filing_with(BTreeMap::from([(day(1), close(basis, 9, 2, 99))])).is_some(),
+                "basis {basis:?} is declared"
+            );
+        }
+    }
+
     #[test]
     fn clocks_and_holds() {
         use Clock::*;
