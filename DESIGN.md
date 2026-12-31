@@ -76,7 +76,7 @@ sequenceDiagram
     end
 ```
 
-The inclusive date range determines the exact number of distinct close keys. Every key must lie in range. Heights increase from a positive first height. Each close requires nonzero root, evidence and par. A breach is a day with reserve below checked supply times par. Movement ID, residency and units must be positive. Only event-time residency matching the jurisdiction contributes to totals.
+The inclusive date range determines the exact number of distinct close keys. Every key must lie in range. Heights increase from a positive first height. Each close requires nonzero root, evidence and par, and a declared backing basis (`par`, `nav` or `quantity`). A breach is a day with reserve below checked supply times the pinned per-unit value on the asset's backing basis. Movement ID, residency and units must be positive. Only event-time residency matching the jurisdiction contributes to totals.
 
 ### Calendar decisions
 
@@ -112,7 +112,7 @@ erDiagram
     FILING ||--|{ CLOSE : retains
     FILING ||--o{ PUBLIC_COPY : projects
     MOVEMENT { int id date day int residency int units boolean redemption }
-    CLOSE { int height string root int evidence int supply int par int reserve }
+    CLOSE { int height string root int evidence int supply int par string basis int reserve }
 ```
 
 ```mermaid

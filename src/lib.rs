@@ -198,7 +198,11 @@ pub struct Close {
     pub root: [u8; 32],
     pub evidence: u64,
     pub supply: u64,
+    /// Per-unit value on the asset's backing basis.
     pub par: u64,
+    /// The backing basis the breach test is computed on: `par`, `nav` or
+    /// `quantity` (`design/asset-types.md` section 3.1).
+    pub basis: String,
     pub reserve: u64,
 }
 
@@ -258,10 +262,14 @@ impl Filing {
                 || close.root == [0; 32]
                 || close.evidence == 0
                 || close.par == 0
+                || !matches!(close.basis.as_str(), "par" | "nav" | "quantity")
             {
                 return None;
             }
             last = close.height;
+            // A breach is reserve below supply times the pinned per-unit value
+            // on the asset's declared backing basis; the basis is the declared
+            // rule, never a constant (`design/asset-types.md` section 3.1).
             breaches += u64::from(close.reserve < close.supply.checked_mul(close.par)?);
         }
         let mut seen = BTreeMap::new();
@@ -383,6 +391,7 @@ mod tests {
                 evidence: 8,
                 supply: 9,
                 par: 2,
+                basis: "par".into(),
                 reserve: 17,
             },
         )]);
